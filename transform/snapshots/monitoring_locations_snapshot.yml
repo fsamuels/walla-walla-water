@@ -1,0 +1,11 @@
+snapshots:
+  - name: monitoring_locations_snapshot
+    description: >
+      Type 2 slowly changing dimension over gauge metadata. Edit the seed (rename a
+      gauge, retire one) and re-run `dbt snapshot` to see history rows appear.
+    relation: ref('monitoring_locations')
+    config:
+      schema: snapshots
+      unique_key: monitoring_location_id
+      strategy: check
+      check_cols: [name, river, role, is_active]

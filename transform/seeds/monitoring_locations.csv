@@ -1,0 +1,4 @@
+monitoring_location_id,name,river,role,is_active
+USGS-14017000,Touchet River at Bolles WA,Touchet River,mainstem tributary,true
+USGS-14018500,Walla Walla River near Touchet WA,Walla Walla River,basin outlet,true
+USGS-14013000,Mill Creek near Walla Walla WA,Mill Creek,upper tributary,true

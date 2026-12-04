@@ -1,0 +1,28 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      WW_FAKE_USGS: "1"   # CI never calls the real USGS API
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - name: Lint
+        run: uv run ruff check .
+      - name: Unit + end-to-end tests
+        run: uv run pytest -q
+      - name: dbt build on synthetic data
+        run: |
+          uv run ww-water ingest --fake
+          cd transform && uv run dbt build --profiles-dir .
+      - name: Dagster definitions load
+        run: uv run dagster definitions validate -m ww_water.definitions

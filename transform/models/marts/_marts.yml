@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: dim_monitoring_location
+    description: SCD2 gauge dimension built from the monitoring_locations snapshot.
+    columns:
+      - name: monitoring_location_sk
+        data_tests: [unique, not_null]
+
+  - name: dim_date
+    description: Calendar with water year and irrigation-season flags.
+    columns:
+      - name: date_key
+        data_tests: [unique, not_null]
+
+  - name: fct_daily_streamflow
+    description: Daily mean discharge (cfs), one row per gauge per day, latest USGS version.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [monitoring_location_id, observation_date]
+    columns:
+      - name: discharge_cfs
+        data_tests:
+          - not_null:
+              config: {severity: warn}
+      - name: monitoring_location_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('monitoring_locations')
+                field: monitoring_location_id
+
+  - name: mart_streamflow_daily
+    description: Analysis-ready streamflow with 7-day average, day-of-year median, and anomaly flags.
+
+  - name: mart_streamflow_gaps
+    description: Missing gauge-days. Non-empty is normal (outages happen); see the warn test.

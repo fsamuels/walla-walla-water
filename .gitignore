@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+data/
+transform/target/
+transform/logs/
+transform/dbt_packages/
+transform/.user.yml
+.tmp_dagster_home_*/
+.env
+logs/

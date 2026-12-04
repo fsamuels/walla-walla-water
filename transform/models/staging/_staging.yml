@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_usgs__daily_values
+    description: Latest version of each USGS daily value, typed and flagged.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [time_series_id, observation_date]
+    columns:
+      - name: monitoring_location_id
+        data_tests: [not_null]
+      - name: observation_date
+        data_tests: [not_null]
+      - name: approval_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Provisional', 'Approved']
